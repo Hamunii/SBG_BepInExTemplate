@@ -1,12 +1,19 @@
 <Project>
+
   <PropertyGroup>
     <!-- Set if the default steam game install directory doesn't work. -->
     <!-- <SuperBattleGolfGameRootDir></SuperBattleGolfGameRootDir> -->
-
-    <!-- Set if your BepInEx/ directory isn't in the game files. -->
-    <!-- <SuperBattleGolfBepInExDir></SuperBattleGolfBepInExDir> -->
-
-    <!-- Enable/disable deploying mod files to BepInEx directory. -->
-    <DeployModFilesEnabled>true</DeployModFilesEnabled>
+    <!-- Set if your BepInEx/plugins/ directory isn't in the game files. -->
+    <!-- <SuperBattleGolfPluginsDir></SuperBattleGolfPluginsDir> -->
   </PropertyGroup>
+
+  <Target Name="DeployFiles" AfterTargets="Build">
+    <Message Text="Deploy → $(SuperBattleGolfPluginsDir)$(AssemblyName).dll" Importance="High" />
+    <Error
+      Text="Plugins directory '$([MSBuild]::NormalizeDirectory($(SuperBattleGolfPluginsDir)))' doesn't exist! Configure SuperBattleGolfPluginsDir to point to a valid path in the Config.Build.user.props file."
+      Condition="!Exists('$(SuperBattleGolfPluginsDir)')"
+    />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SuperBattleGolfPluginsDir)" />
+  </Target>
+
 </Project>

@@ -4,14 +4,7 @@
     This is a special file that contains shared configuration
     for all project files in subdirectories.
   -->
-
 <!--#endif -->
-  <PropertyGroup>
-<!--#if (!no-tutorial) -->
-    <!-- Define a variable that points to this directory. -->
-<!--#endif -->
-    <SolutionRoot>$(MSBuildThisFileDirectory)</SolutionRoot>
-  </PropertyGroup>
 
   <!-- Import our shared user configuration file -->
   <Import
@@ -70,6 +63,10 @@
   <!-- Custom props -->
   <PropertyGroup>
 <!--#if (!no-tutorial) -->
+    <!-- Define a variable that points to this directory. -->
+<!--#endif -->
+    <SolutionRoot>$(MSBuildThisFileDirectory)</SolutionRoot>
+<!--#if (!no-tutorial) -->
     <!--
       Default values for paths. Do not modify,
       instead configure your Config.Build.user.props file.
@@ -78,7 +75,8 @@
     <PathBeforeSteam Condition="'$([MSBuild]::IsOSUnixLike())' == 'true'">$(HOME)/.local/share/</PathBeforeSteam>
     <PathBeforeSteam Condition="'$([MSBuild]::IsOSUnixLike())' != 'true'">$(MSBuildProgramFiles32)/</PathBeforeSteam>
     <SuperBattleGolfGameRootDir Condition="$(SuperBattleGolfGameRootDir) == ''">$(PathBeforeSteam)Steam/steamapps/common/Super Battle Golf/</SuperBattleGolfGameRootDir>
-    <SuperBattleGolfBepInExDir Condition="$(SuperBattleGolfBepInExDir) == ''">$(SuperBattleGolfGameRootDir)/BepInEx/</SuperBattleGolfBepInExDir>
+    <SuperBattleGolfPluginsDir Condition="$(SuperBattleGolfPluginsDir) == ''">$(SuperBattleGolfGameRootDir)/BepInEx/plugins/</SuperBattleGolfPluginsDir>
     <ManagedDir>$(SuperBattleGolfGameRootDir)/Super Battle Golf_Data/Managed/</ManagedDir>
   </PropertyGroup>
+
 </Project>

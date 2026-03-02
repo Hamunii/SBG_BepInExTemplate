@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
 <!--#if (!no-tutorial) -->
     <!-- This is the most appropriate target framework for the game's Unity version. -->
@@ -35,23 +36,7 @@
   </ItemGroup>
 
 <!--#endif -->
-  <!-- Mod files to copy to the relative BepInEx directory after build -->
-  <ItemGroup>
 <!--#if (!no-tutorial) -->
-    <!-- TargetPath is the dll file produced during build. -->
-<!--#endif -->
-    <DeployModFiles Include="$(TargetPath)" BepInExDir="plugins/" />
-<!--#if (!no-tutorial) -->
-    <!--
-      If your project needs additional files, e.g. asset bundles,
-      you can add them here. Example:
-
-      <DeployModFiles Include="./Assets/bundle" BepInExDir="plugins/" />
-    -->
-<!--#endif -->
-  </ItemGroup>
-<!--#if (!no-tutorial) -->
-
   <!--
     To reference mod assemblies from Thunderstore packages via NuGet,
     this project includes the following NuGet feed:
@@ -69,5 +54,6 @@
     Note that this does NOT mark the package as a dependency
     for your Thunderstore package.
   -->
+
 <!--#endif -->
 </Project>

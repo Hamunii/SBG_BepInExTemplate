@@ -1,6 +1,6 @@
 # BepInEx Template for Super Battle Golf
 
-- [BepInEx Template for Super Battle Golf](#bepinex-template-for-super-battle-golf)
+- [BepInEx Template for Super Battle Golf](#bepinex-template-for-gamename)
   - [Installing](#installing)
     - [From NuGet (Recommended)](#from-nuget-recommended)
     - [Manually](#manually)
@@ -82,7 +82,7 @@ This example demonstrates what files should appear and where:
 
 ```sh
 ~/Workspace/SuperBattleGolf$ dotnet new sbgmod --output MyCoolMod --guid com.github.SuperBattleGolfModding.MyCoolMod --ts-team SuperBattleGolfModding
-The template "Super Battle Golf BepInEx Plugin" was created successfully.
+The template "SuperBattleGolfBepInEx Plugin" was created successfully.
 
 ~/Workspace/SuperBattleGolf$ cd MyCoolMod/
 ~/Workspace/SuperBattleGolf/MyCoolMod$ tree
@@ -93,7 +93,7 @@ The template "Super Battle Golf BepInEx Plugin" was created successfully.
 ├── Directory.Build.targets
 ├── icon.png
 ├── LICENSE
-├── MyCoolMod.slnx
+├── MyCoolMod.sln
 ├── README.md
 └── src
     └── MyCoolMod
